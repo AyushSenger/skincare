@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const products = [
   {
@@ -82,7 +83,13 @@ export default function IngredientShowcase() {
 
       <div className="container" style={{ position: "relative", zIndex: 5 }}>
         {/* Header */}
-        <div className="reveal" style={{ marginBottom: 50, display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20 }}>
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          style={{ marginBottom: 50, display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20 }}
+        >
           <div>
             <p className="label" style={{ color: "var(--rose)" }}>Inside Every Formula</p>
             <div style={{ width: 56, height: 2, background: "linear-gradient(90deg, var(--rose), var(--rose-light))", borderRadius: 2, margin: "14px 0 20px" }} />
@@ -93,60 +100,101 @@ export default function IngredientShowcase() {
               Every bioactive is chosen for a reason. Hover to expand the panel and explore the molecular strategy behind each formula.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Dynamic Interactive Accordion */}
-        <div className="ing-accordion reveal">
+        <div className="ing-accordion">
           {products.map((p, i) => {
             const isActive = activeIdx === i;
             return (
-              <div 
+              <motion.div 
+                layout
                 key={p.name} 
                 className={`ing-panel ${isActive ? "active" : ""}`}
                 onMouseEnter={() => setActiveIdx(i)}
                 style={{ borderTop: `3px solid ${p.color}80` }}
+                transition={{ type: "spring", stiffness: 200, damping: 25 }}
               >
                 {/* COLLAPSED STATE */}
-                <div className="ing-panel-collapsed">
-                  <div className="num">{String(i + 1).padStart(2, "0")}</div>
-                  <div className="vert-text">{p.name.split(" ")[0]}</div>
-                </div>
+                <AnimatePresence>
+                  {!isActive && (
+                    <motion.div 
+                      key="collapsed"
+                      className="ing-panel-collapsed"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="num">{String(i + 1).padStart(2, "0")}</div>
+                      <div className="vert-text">{p.name.split(" ")[0]}</div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 {/* EXPANDED STATE */}
-                <div className="ing-panel-expanded">
-                  {/* Floating Image with Breathing Aura */}
-                  <div className="ing-card-img">
-                    <div className="ing-aura" style={{
-                      position: "absolute", top: "50%", left: "50%",
-                      width: "60%", height: "60%", borderRadius: "50%",
-                      background: `radial-gradient(circle, ${p.color}55 0%, transparent 70%)`
-                    }} />
-                    <img src={p.img} alt={p.name} />
-                  </div>
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.div 
+                      key="expanded"
+                      className="ing-panel-expanded"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.4, delay: 0.1 }}
+                      style={{ pointerEvents: 'auto' }}
+                    >
+                      {/* Floating Image with Breathing Aura */}
+                      <div className="ing-card-img">
+                        <div className="ing-aura" style={{
+                          position: "absolute", top: "50%", left: "50%",
+                          width: "60%", height: "60%", borderRadius: "50%",
+                          background: `radial-gradient(circle, ${p.color}55 0%, transparent 70%)`
+                        }} />
+                        <motion.img 
+                          src={p.img} 
+                          alt={p.name} 
+                          layoutId={`ing-img-${i}`}
+                          transition={{ type: "spring", stiffness: 150, damping: 20 }}
+                        />
+                      </div>
 
-                  <div className="ing-card-number">{String(i + 1).padStart(2, "0")}</div>
+                      <div className="ing-card-number">{String(i + 1).padStart(2, "0")}</div>
 
-                  {/* Glass Content */}
-                  <div className="ing-card-content">
-                    <div className="ing-card-name">{p.name}</div>
-                    <div className="ing-card-sub">{p.sub}</div>
+                      {/* Glass Content */}
+                      <motion.div 
+                        className="ing-card-content"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                      >
+                        <div className="ing-card-name">{p.name}</div>
+                        <div className="ing-card-sub">{p.sub}</div>
 
-                    <div className="ing-chips">
-                      {p.actives.map((a) => (
-                        <span key={a} className="ing-chip">{a}</span>
-                      ))}
-                    </div>
+                        <div className="ing-chips">
+                          {p.actives.map((a) => (
+                            <span key={a} className="ing-chip">{a}</span>
+                          ))}
+                        </div>
 
-                    <div className="ing-claim">{p.claim}</div>
-                  </div>
-                </div>
-              </div>
+                        <div className="ing-claim">{p.claim}</div>
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             );
           })}
         </div>
 
         {/* Bottom quote */}
-        <div className="reveal" style={{ textAlign: "center", marginTop: 70 }}>
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          style={{ textAlign: "center", marginTop: 70 }}
+        >
           <p style={{
             fontFamily: "var(--font-heading)", fontStyle: "italic",
             fontSize: "clamp(1.1rem,2vw,1.5rem)", color: "var(--charcoal-mid)",
@@ -157,7 +205,7 @@ export default function IngredientShowcase() {
           <p style={{ marginTop: 12, fontSize: "0.75rem", color: "var(--rose-dark)", letterSpacing: "0.14em", textTransform: "uppercase" }}>
             — Rosabae Beauté, Molecular Phytology
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

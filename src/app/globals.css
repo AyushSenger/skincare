@@ -1,10 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
-/* Hide default cursor when custom cursor is active */
-@media (pointer: fine) {
-  * { cursor: none !important; }
-}
+
 
 /* ── Custom scrollbar ── */
 ::-webkit-scrollbar { width: 5px; }
@@ -183,35 +180,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 .d5 { transition-delay: 0.5s; }
 .d6 { transition-delay: 0.6s; }
 
-/* ── Custom Cursor ── */
-.cursor-dot {
-  position: fixed; top: 0; left: 0;
-  width: 7px; height: 7px;
-  margin: -3.5px 0 0 -3.5px;
-  background: var(--rose);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  transition: opacity 0.3s ease;
-  mix-blend-mode: multiply;
-}
-.cursor-dot.cursor-dot-hide { opacity: 0; }
-.cursor-ring {
-  position: fixed; top: 0; left: 0;
-  width: 38px; height: 38px;
-  margin: -19px 0 0 -19px;
-  border: 1.5px solid rgba(168,105,122,0.55);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
-  transition: opacity 0.3s ease, width 0.4s cubic-bezier(0.16,1,0.3,1), height 0.4s cubic-bezier(0.16,1,0.3,1), margin 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.4s ease;
-}
-.cursor-ring.cursor-grow {
-  width: 62px; height: 62px;
-  margin: -31px 0 0 -31px;
-  border-color: var(--rose);
-  background: rgba(168,105,122,0.06);
-}
+
 
 /* ── Navbar ── */
 .navbar { 
@@ -745,6 +714,5 @@ main { animation: pageFadeIn 0.55s cubic-bezier(0.16,1,0.3,1) both; }
   .carousel-arrow-right { right: 14px; }
   .ing-card { min-width: 270px; }
   .display { font-size: clamp(3rem, 12vw, 5rem); }
-  @media (pointer: fine) { * { cursor: auto !important; } }
-  .cursor-dot, .cursor-ring { display: none; }
+
 }

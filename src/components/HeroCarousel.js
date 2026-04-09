@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 
 const slides = [
   {
@@ -69,23 +70,44 @@ const slides = [
   },
 ];
 
-const INTERVAL = 5000;
+const INTERVAL = 6000;
+
+const slideVariants = {
+  enter: { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } },
+  exit: { opacity: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+};
+
+const staggerContainer = {
+  enter: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
+  center: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } }
+};
+
+const fadeUp = {
+  enter: { opacity: 0, y: 30, filter: "blur(8px)" },
+  center: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
+  exit: { opacity: 0, y: -20, filter: "blur(8px)", transition: { duration: 0.6 } }
+};
+
+const kenBurns = {
+  enter: { scale: 1.15 },
+  center: { scale: 1, transition: { duration: 10, ease: "easeOut" } },
+  exit: { scale: 1.05, transition: { duration: 1.2 } }
+};
 
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
-  const [prev, setPrev] = useState(null);
   const [paused, setPaused] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
   const timeoutRef = useRef(null);
 
   const go = useCallback((idx) => {
-    setPrev(current);
     setCurrent(idx);
     setProgressKey((k) => k + 1);
-  }, [current]);
+  }, []);
 
   const next = useCallback(() => go((current + 1) % slides.length), [current, go]);
-  const goTo = useCallback((i)  => go(i), [go]);
+  const goTo = useCallback((i) => go(i), [go]);
 
   useEffect(() => {
     if (paused) return;
@@ -104,7 +126,7 @@ export default function HeroCarousel() {
     dragStart.current = null;
   };
 
-  const slide = slides[current];
+  const s = slides[current];
 
   return (
     <section
@@ -114,51 +136,56 @@ export default function HeroCarousel() {
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
     >
-      {slides.map((s, i) => (
-        <div
-          key={i}
-          className={`carousel-slide${i === current ? " active" : i === prev ? " prev" : ""}`}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          className="carousel-slide active"
+          style={{ position: 'absolute', inset: 0, zIndex: 1 }}
         >
-          {/* Full-bleed background image */}
-          <div className="carousel-bg-img">
-            <img src={s.img} alt={s.headline.join(" ")} />
-          </div>
+          {/* Full-bleed background image with Ken Burns */}
+          <motion.div variants={kenBurns} className="carousel-bg-img" style={{ transformOrigin: "center" }}>
+            <img src={s.img} alt={s.headline.join(" ")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </motion.div>
 
-          {/* Gradient overlay for text readability */}
           <div className="carousel-slide-overlay" style={{ background: s.overlay }} />
 
-          {/* Text content overlaid on image */}
+          {/* Text content overlaid on image using staggered framer-motion */}
           <div className="carousel-content">
             <div className="container">
-              <div className="carousel-text-block">
-                <p className="label cs-label" style={{ marginBottom: 16, color: "rgba(240,196,204,0.9)" }}>{s.label}</p>
+              <motion.div className="carousel-text-block" variants={staggerContainer}>
+                <motion.p variants={fadeUp} className="label cs-label" style={{ marginBottom: 16, color: "rgba(240,196,204,0.9)" }}>
+                  {s.label}
+                </motion.p>
 
-                <h1 className="display cs-head" style={{ lineHeight: 1.0, color: "#fff" }}>
+                <motion.h1 variants={fadeUp} className="display cs-head" style={{ lineHeight: 1.0, color: "#fff" }}>
                   {s.headline[0]}<br />
                   <em style={{ color: s.headlineAccentColor, fontStyle: "italic" }}>
                     {s.headline[1]}
                   </em>
-                </h1>
+                </motion.h1>
 
                 {s.tagline && (
-                  <p className="cs-body" style={{
+                  <motion.p variants={fadeUp} className="cs-body" style={{
                     fontFamily: "var(--font-heading)", fontStyle: "italic",
                     color: "rgba(240,196,204,0.85)", fontSize: "1.05rem", marginTop: 16, lineHeight: 1.5,
                   }}>
                     {s.tagline}
-                  </p>
+                  </motion.p>
                 )}
 
-                <p className="cs-body" style={{
+                <motion.p variants={fadeUp} className="cs-body" style={{
                   fontSize: "clamp(0.9rem,1.6vw,1.05rem)", maxWidth: 520,
                   marginTop: 20, color: "rgba(255,255,255,0.78)", lineHeight: 1.8,
                 }}>
                   {s.body}
-                </p>
+                </motion.p>
 
-                {/* Active ingredient chips */}
                 {s.actives && (
-                  <div className="cs-body" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 20 }}>
+                  <motion.div variants={fadeUp} className="cs-body" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 20 }}>
                     {s.actives.map((a) => (
                       <span key={a} style={{
                         fontSize: "0.67rem", fontWeight: 500, padding: "5px 13px",
@@ -167,16 +194,15 @@ export default function HeroCarousel() {
                         letterSpacing: "0.05em", backdropFilter: "blur(8px)",
                       }}>{a}</span>
                     ))}
-                  </div>
+                  </motion.div>
                 )}
 
-                <div className="cs-ctas" style={{ display: "flex", gap: 14, marginTop: 36, flexWrap: "wrap" }}>
+                <motion.div variants={fadeUp} className="cs-ctas" style={{ display: "flex", gap: 14, marginTop: 36, flexWrap: "wrap" }}>
                   <Link href={s.cta1.href} className="btn btn-primary">{s.cta1.text}</Link>
                   <Link href={s.cta2.href} className="btn btn-ghost">{s.cta2.text}</Link>
-                </div>
+                </motion.div>
 
-                {/* Slide stats */}
-                <div className="cs-ctas" style={{
+                <motion.div variants={fadeUp} className="cs-ctas" style={{
                   display: "flex", gap: 40, marginTop: 52, paddingTop: 24,
                   borderTop: "1px solid rgba(255,255,255,0.15)",
                 }}>
@@ -186,15 +212,16 @@ export default function HeroCarousel() {
                       <div style={{ fontSize: "0.66rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginTop: 6 }}>{st.l}</div>
                     </div>
                   ))}
-                </div>
-              </div>
+                </motion.div>
+
+              </motion.div>
             </div>
           </div>
-        </div>
-      ))}
+        </motion.div>
+      </AnimatePresence>
 
       {/* Progress bar */}
-      {!paused && <div key={progressKey} className="carousel-progress" />}
+      {!paused && <div key={progressKey} className="carousel-progress" style={{ animationDuration: `${INTERVAL}ms` }} />}
 
       {/* Arrow buttons */}
       <button
@@ -221,12 +248,12 @@ export default function HeroCarousel() {
       </div>
 
       {/* Counter */}
-      <div className="carousel-counter">
+      <div className="carousel-counter" style={{ zIndex: 10 }}>
         <strong>0{current + 1}</strong> / 0{slides.length}
       </div>
 
       {/* Scroll indicator */}
-      <div className="scroll-indicator">
+      <div className="scroll-indicator" style={{ zIndex: 10 }}>
         <div className="scroll-mouse" />
         <span>Scroll</span>
       </div>

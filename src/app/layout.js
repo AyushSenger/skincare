@@ -3,8 +3,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
-import CustomCursor from "@/components/CustomCursor";
+import SmoothScroll from "@/components/SmoothScroll";
 
+// ... keep fonts ...
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
@@ -32,14 +33,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body>
-        <Navbar />
-        <div className="navbar-spacer" />
-        <CustomCursor />
-        <ScrollReveal />
-        <div id="page-content" className="grain">
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <SmoothScroll>
+          <Navbar />
+          <div className="navbar-spacer" />
+          <ScrollReveal />
+          <div id="page-content" className="grain">
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -34,6 +34,8 @@ export default function Navbar() {
     { href: "/about", label: "Heritage" },
     { href: "/products", label: "Collection" },
     { href: "/solutions", label: "Science" },
+    { href: "/ingredients", label: "Ingredients" },
+    { href: "/journal", label: "Journal" },
   ];
 
   return (

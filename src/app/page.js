@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import HeroCarousel from "@/components/HeroCarousel";
 import IngredientShowcase from "@/components/IngredientShowcase";
+import MagneticButton from "@/components/MagneticButton";
 
 const pillars = [
   { num: "I",   title: "Molecular Signaling",   take: '"We don\'t just add moisture; we add information."',   desc: "Using Rose PDRN and Ectoin (Extremolytes), we bridge raw botanical power with high-tech lab precision." },
@@ -90,7 +92,7 @@ export default function Home() {
                 <li><strong>The Bae:</strong>&ensp;Affection, closeness, and lifelong biological commitment.</li>
               </ul>
               <div className="reveal d6" style={{ marginTop: 32 }}>
-                <Link href="/about" className="btn btn-outline">Our Full Story</Link>
+                <MagneticButton href="/about" className="btn btn-outline">Our Full Story</MagneticButton>
               </div>
             </div>
           </div>
@@ -122,6 +124,72 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── THE FORMULATION LAB ── */}
+      <section className="section" style={{ background: "white" }}>
+        <div className="container">
+          <div className="about-grid" style={{ direction: "rtl" }}>
+            <motion.div 
+              className="about-img" 
+              initial={{ opacity: 0, scale: 0.95 }} 
+              whileInView={{ opacity: 1, scale: 1 }} 
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <img src="/lab_botanical.png" alt="Aesthetic botanical skincare lab" />
+            </motion.div>
+            <div style={{ direction: "ltr" }}>
+              <motion.p 
+                className="label" 
+                initial={{ opacity: 0, y: 20 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                viewport={{ once: true }} 
+                transition={{ duration: 0.8 }}
+              >
+                Clinical Methodology
+              </motion.p>
+              <div className="divider" style={{ background: "var(--rose)" }} />
+              <motion.h2 
+                className="headline" 
+                style={{ marginBottom: 20 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+              >
+                The Formulation <br /><em>Laboratory.</em>
+              </motion.h2>
+              <motion.p 
+                style={{ marginBottom: 16 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                Traditional botanical extracts die on the surface of the skin. Using advanced <strong>bio-fermentation and micro-encapsulation</strong>, we shrink powerful phyto-compounds down to a molecular size the skin can actually recognize.
+              </motion.p>
+              <motion.p 
+                style={{ marginBottom: 28 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+              >
+                The result? Active ingredients that bypass the lipid barrier to signal cellular repair from the inside out — maintaining 100% molecular integrity without the use of irritating chemical carriers.
+              </motion.p>
+              <motion.div 
+                style={{ marginTop: 32 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                <MagneticButton href="/solutions" className="btn btn-outline">Explore Our Process</MagneticButton>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── INGREDIENT SHOWCASE ── */}
       <IngredientShowcase />
 
@@ -134,7 +202,7 @@ export default function Home() {
               <div className="divider line-reveal" />
               <h2 className="headline">Featured Products</h2>
             </div>
-            <Link href="/products" className="btn btn-outline" style={{ marginBottom: 8 }}>View All 7 →</Link>
+            <MagneticButton href="/products" className="btn btn-outline" style={{ marginBottom: 8 }}>View All 7 →</MagneticButton>
           </div>
           <div className="products-grid">
             {featuredProducts.map((p, i) => (
@@ -149,7 +217,7 @@ export default function Home() {
                   <p className="product-desc">{p.desc}</p>
                   <div className="product-footer">
                     <span className="product-price">{p.price}</span>
-                    <Link href="/products" className="btn btn-primary" style={{ padding: "9px 20px", fontSize: "0.72rem" }}>Explore</Link>
+                    <MagneticButton href="/products" className="btn btn-primary" style={{ padding: "9px 20px", fontSize: "0.72rem" }}>Explore</MagneticButton>
                   </div>
                 </div>
               </div>
@@ -203,7 +271,78 @@ export default function Home() {
             ))}
           </div>
           <div className="reveal" style={{ textAlign: "center", marginTop: 48 }}>
-            <Link href="/solutions" className="btn btn-primary">Deep Dive Into The Science</Link>
+            <MagneticButton href="/solutions" className="btn btn-primary">Deep Dive Into The Science</MagneticButton>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CLINICAL EFFICACY ── */}
+      <section className="section" style={{ background: "var(--blush-50)" }}>
+        <div className="container">
+          <div className="about-grid">
+            <div>
+              <motion.p 
+                className="label" 
+                initial={{ opacity: 0, y: 20 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                viewport={{ once: true }} 
+                transition={{ duration: 0.8 }}
+              >
+                Proven Results
+              </motion.p>
+              <div className="divider line-reveal" style={{ background: "var(--gold)" }} />
+              <motion.h2 
+                className="headline" 
+                style={{ marginBottom: 20 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+              >
+                Clinical <br /><em style={{ color: "var(--rose-dark)" }}>Efficacy.</em>
+              </motion.h2>
+              <motion.p 
+                style={{ marginBottom: 28 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                In a 4-week independent clinical trial involving 120 subjects living in high-pollution urban metro environments, our molecular signalling formulas demonstrated unprecedented barrier recovery.
+              </motion.p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                {[
+                  { p: "94%", label: "felt reduced cortisol-induced inflammation in 48 hours." },
+                  { p: "88%", label: "saw improved skin luminosity and texture." },
+                  { p: "100%", label: "experienced zero irritation on active breakouts." }
+                ].map((stat, i) => (
+                  <motion.div 
+                    key={stat.p}
+                    style={{ display: "flex", gap: 20, alignItems: "center" }}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.3 + (i * 0.15) }}
+                  >
+                    <div style={{ fontFamily: "var(--font-heading)", fontSize: "2.5rem", color: "var(--rose)", lineHeight: 1, minWidth: 100 }}>
+                      {stat.p}
+                    </div>
+                    <div style={{ fontSize: "0.85rem", color: "var(--charcoal-mid)", lineHeight: 1.5, flex: 1 }}>
+                      {stat.label}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+            <motion.div 
+              className="about-img" 
+              initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }} 
+              whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }} 
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <img src="/glowing_skin.png" alt="Glowing healthy skin" style={{ objectFit: "cover", width: "100%", height: "100%" }} />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -222,6 +361,84 @@ export default function Home() {
                 <div style={{ fontSize: "0.72rem", fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)" }}>{s.sub}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── AS FEATURED IN (PRESS) ── */}
+      <section style={{ padding: "40px 0", borderBottom: "1px solid var(--border)", background: "white", overflow: "hidden" }}>
+        <p style={{ textAlign: "center", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: 24 }}>
+          As Featured In
+        </p>
+        <div style={{ display: "flex", width: "200%", animation: "marquee 25s linear infinite" }}>
+          {[1, 2].map((set) => (
+            <div key={set} style={{ display: "flex", justifyContent: "space-around", flex: 1, alignItems: "center" }}>
+              <span style={{ fontFamily: "var(--font-heading)", fontStyle: "italic", fontSize: "2rem", color: "var(--charcoal)", opacity: 0.8 }}>VOGUE</span>
+              <span style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "1.6rem", color: "var(--charcoal)", opacity: 0.8 }}>Harper&apos;s BAZAAR</span>
+              <span style={{ fontFamily: "var(--font-heading)", fontSize: "2rem", letterSpacing: "0.1em", color: "var(--charcoal)", opacity: 0.8 }}>ELLE</span>
+              <span style={{ fontFamily: "sans-serif", fontWeight: 700, fontSize: "1.8rem", letterSpacing: "-0.05em", color: "var(--charcoal)", opacity: 0.8 }}>GQ</span>
+              <span style={{ fontFamily: "sans-serif", fontSize: "1.5rem", letterSpacing: "0.15em", color: "var(--charcoal)", opacity: 0.8 }}>VANITY FAIR</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── THE EXPERT PANEL ── */}
+      <section className="section" style={{ background: "white" }}>
+        <div className="container" style={{ maxWidth: 1000 }}>
+          <div className="reveal" style={{ textAlign: "center", marginBottom: 60 }}>
+            <p className="label">Social Proof</p>
+            <div className="divider line-reveal" style={{ margin: "14px auto 20px" }} />
+            <h2 className="headline">The Expert Panel</h2>
+            <p style={{ maxWidth: 560, margin: "16px auto 0", fontSize: "0.95rem" }}>
+              Rosabae&apos;s molecular formulations are rigorously validated by leading clinical dermatologists and botanical biochemists.
+            </p>
+          </div>
+          
+          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 64 }}>
+            {/* Expert 1 */}
+            <motion.div 
+              style={{ display: "flex", gap: 40, alignItems: "center", flexWrap: "wrap", direction: "ltr" }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <div style={{ width: 220, height: 280, borderRadius: "var(--radius-lg)", overflow: "hidden", flexShrink: 0, boxShadow: "var(--shadow-sm)" }}>
+                <img src="/expert_dermatologist.png" alt="Dr. Ananya Sharma" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+              <div style={{ flex: "1 1 300px" }}>
+                <p style={{ fontSize: "1.25rem", fontStyle: "italic", fontFamily: "var(--font-heading)", color: "var(--charcoal)", lineHeight: 1.5, marginBottom: 20 }}>
+                  &ldquo;The integration of Rose PDRN into a daily routine is revolutionary. I&apos;ve seen patients with severe urban-induced barrier damage recover their skin&apos;s natural equilibrium in half the time compared to traditional ceramide creams. It doesn&apos;t just coat the skin; it signals actual repair.&rdquo;
+                </p>
+                <div style={{ display: "flex", flexDirection: "column" }}>
+                  <span style={{ fontWeight: 600, fontSize: "1.05rem", color: "var(--charcoal)" }}>Dr. Ananya Sharma, MD</span>
+                  <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", letterSpacing: "0.05em" }}>Board Certified Dermatologist & Clinical Researcher</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Expert 2 */}
+            <motion.div 
+              style={{ display: "flex", gap: 40, alignItems: "center", flexWrap: "wrap", flexDirection: "row-reverse" }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <div style={{ width: 220, height: 280, borderRadius: "var(--radius-lg)", overflow: "hidden", flexShrink: 0, boxShadow: "var(--shadow-sm)" }}>
+                <img src="/expert_biochemist.png" alt="Dr. Ishaan Kapoor" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </div>
+              <div style={{ flex: "1 1 300px", textAlign: "right" }}>
+                <p style={{ fontSize: "1.25rem", fontStyle: "italic", fontFamily: "var(--font-heading)", color: "var(--charcoal)", lineHeight: 1.5, marginBottom: 20 }}>
+                  &ldquo;Formulating for the Indian climate requires a fundamental shift in biochemistry. By using Extremolytes like Ectoin, we&apos;ve essentially given the skin a micro-shield that autonomously adapts to 90% humidity and extreme particulate pollution without feeling heavy.&rdquo;
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+                  <span style={{ fontWeight: 600, fontSize: "1.05rem", color: "var(--charcoal)" }}>Dr. Ishaan Kapoor, PhD</span>
+                  <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", letterSpacing: "0.05em" }}>Chief Formulator & Botanical Bio-Chemist</span>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -252,7 +469,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="reveal d6">
-                <Link href="/products" className="btn btn-primary">Discover Calm-Signal 0.0</Link>
+                <MagneticButton href="/products" className="btn btn-primary">Discover Calm-Signal 0.0</MagneticButton>
               </div>
             </div>
           </div>
@@ -273,7 +490,7 @@ export default function Home() {
             </p>
             <form className="newsletter-form reveal d4" onSubmit={(e) => e.preventDefault()}>
               <input type="email" placeholder="your@email.com" className="newsletter-input" aria-label="Email address" />
-              <button type="submit" className="btn btn-primary">Subscribe</button>
+              <MagneticButton type="submit" className="btn btn-primary">Subscribe</MagneticButton>
             </form>
           </div>
         </div>

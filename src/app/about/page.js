@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const pillars = [
-  ["I. Molecular Signaling",   '"We don\'t just add moisture; we add information."'],
-  ["II. Urban Adaptation",     '"Skincare designed for the toxicity of the modern metro."'],
-  ["III. Biomimetic Integrity",'"Respecting the skin\'s architecture, not masking it."'],
-  ["IV. Ethical Phyto-Logic",  '"The power of the plant, directed by the precision of the lab."'],
+  ["I. Molecular Signaling", '"We don\'t just add moisture; we add information."'],
+  ["II. Urban Adaptation", '"Skincare designed for the toxicity of the modern metro."'],
+  ["III. Biomimetic Integrity", '"Respecting the skin\'s architecture, not masking it."'],
+  ["IV. Ethical Phyto-Logic", '"The power of the plant, directed by the precision of the lab."'],
 ];
 
 const problems = [
@@ -45,7 +45,7 @@ export default function AboutPage() {
               <p className="reveal d3" style={{ marginBottom: 16 }}>
                 Rosabae Beauté is a high-science, emotion-led skincare house built on the
                 belief that skin is not a surface to be corrected but a <strong>living ecosystem
-                to be nurtured.</strong> The brand blends bio-genic wisdom with clinical innovation,
+                  to be nurtured.</strong> The brand blends bio-genic wisdom with clinical innovation,
                 creating skincare that restores both the skin&apos;s architecture and the
                 consumer&apos;s emotional equilibrium.
               </p>
@@ -142,11 +142,7 @@ export default function AboutPage() {
                 intelligence converge to create a future where skin doesn&apos;t just survive its
                 environment — <strong>it masters it.</strong>&rdquo;
               </p>
-              <p style={{ marginBottom: 24 }}>
-                We want to reach a point where the skin&apos;s own DNA repair mechanisms are so
-                well-supported by our products that the skin becomes &ldquo;autonomous&rdquo; — capable of
-                self-correction and resilience.
-              </p>
+
               <img src="/product_moisturizer_1775545358765.png" alt="Vision" style={{ width: "100%", borderRadius: "var(--radius-md)", aspectRatio: "16/9", objectFit: "cover" }} />
             </div>
             <div className="reveal-right">
@@ -177,9 +173,9 @@ export default function AboutPage() {
                 &ldquo;Scientific Truths&rdquo; delivered with high-fashion aesthetics.
               </p>
               {[
-                { term: "Sage",      def: "Wise, grounded in nature, calm — the emotional anchor of the brand." },
+                { term: "Sage", def: "Wise, grounded in nature, calm — the emotional anchor of the brand." },
                 { term: "Architect", def: "Precise, technical, structural, authoritative — the scientific rigour behind every formula." },
-                { term: "Result",    def: "Clinical Elegance. Scientific Truths delivered with high-fashion aesthetics." },
+                { term: "Result", def: "Clinical Elegance. Scientific Truths delivered with high-fashion aesthetics." },
               ].map(({ term, def }, i) => (
                 <div key={term} className={`reveal d${i + 4}`} style={{ display: "flex", gap: 16, padding: "16px 0", borderBottom: "1px solid var(--border)" }}>
                   <span style={{ fontFamily: "var(--font-heading)", fontSize: "1.15rem", color: "var(--rose)", fontWeight: 500, minWidth: 90 }}>{term}</span>
@@ -214,7 +210,7 @@ export default function AboutPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
             {[
               { icon: "🏙️", title: "The Urban Paradox", desc: "45°C heat, PM2.5 pollution, and digital noise keep Indian urban skin in a constant state of 'fight or flight.'" },
-              { icon: "😩", title: "Skincare Fatigue",   desc: "10-step routines, conflicting chemical claims, and 'more is more' philosophy has broken skin barriers nationwide." },
+              { icon: "😩", title: "Skincare Fatigue", desc: "10-step routines, conflicting chemical claims, and 'more is more' philosophy has broken skin barriers nationwide." },
               { icon: "🔬", title: "The Rosabae Answer", desc: "Molecular Phytology — high-intelligence, silicone-free signalling that does the heavy lifting in just 2–3 steps." },
             ].map((c, i) => (
               <div key={c.title} className={`solution-card reveal d${i + 1}`}>
